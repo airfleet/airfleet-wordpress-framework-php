@@ -4,13 +4,17 @@ on:
   pull_request:
     types: [opened, reopened]
 
+# The Asana action reads the event payload and uses its own secret, not GITHUB_TOKEN.
+permissions: {}
+
 jobs:
   create-asana-attachment-job:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER_LIGHT || 'ubuntu-latest' }}
+    timeout-minutes: 1
     name: Create pull request attachments on Asana tasks
     steps:
       - name: Create pull request attachments
-        uses: Asana/create-app-attachment-github-action@latest
+        uses: Asana/create-app-attachment-github-action@affc72d57bac733d864d4189ed69a9cbd61a9e4f # v1.3
         id: postAttachment
         with:
           asana-secret: ${{ secrets.ASANA_SECRET }}
